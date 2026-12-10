@@ -230,8 +230,6 @@
     <div class="section-head"><h2>Contact</h2></div>
     <div class="row">
       <a class="link" href="mailto:benjaminforster04@gmail.com">benjaminforster04@gmail.com</a>
-      <a class="link" href="#">Instagram</a>
-      <a class="link" href="#">Vimeo</a>
     </div>
     <div class="foot-note">
       <span>BENJAMIN FORSTER © 2026</span>
@@ -293,6 +291,23 @@
    ============================================================ */
 
   const PROJECTS = [
+    {
+      title: "Sparring",
+      category: "film",
+      tag: "CORTO · MONTAJE · 2026",
+      image: "https://raw.githubusercontent.com/benjaminforster04-dotcom/portfolio/main/sparring-poster.jpg",
+      video: "https://youtu.be/xN4NhfMskbA",
+      link: "",
+      synopsis: "Cortometraje sobre Sergio y la tensión que crece hasta la pelea. Me encargué del montaje: ordené el material de tres jornadas de rodaje, construí el ritmo del corto y coordiné en la isla de edición el sonido, el color y los títulos. Producido por Tacom Producciones como TP2 de Diseño de Imagen y Sonido (UBA).",
+      blurb: "La tensión crece hasta la pelea. Montaje.",
+      group: "",
+      meta: [
+        { label: "AÑO", value: "2026" },
+        { label: "ROL", value: "Montaje" },
+        { label: "DIRECCIÓN", value: "Joaquín Bosch" },
+        { label: "PRODUCCIÓN", value: "Tacom Producciones · FADU-UBA" }
+      ]
+    },
     {
       title: "La Despedida",
       category: "film",
@@ -398,9 +413,20 @@
     return null;
   }
 
+  function autoThumb(p){
+    if(p.image) return p.image;
+    if(!p.video) return '';
+    const yt = p.video.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
+    if(yt) return `https://img.youtube.com/vi/${yt[1]}/hqdefault.jpg`;
+    const vm = p.video.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if(vm) return `https://vumbnail.com/${vm[1]}.jpg`;
+    return '';
+  }
+
   const playIcon = `<span class="play-badge"><svg viewBox="0 0 12 12"><polygon points="1,0 12,6 1,12"/></svg></span>`;
 
   function cardHTML(p, globalIndex, patternIndex){
+    p = Object.assign({}, p, { image: autoThumb(p) });
     const visualContent = p.image
       ? `<img src="${p.image}" alt="${p.title}" loading="lazy">`
       : (fallbackPatterns[patternIndex % 3] === 'v-b'
