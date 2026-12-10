@@ -463,9 +463,12 @@
     const ungrouped = items.filter(o => !o.p.group);
     const groupNames = [...new Set(items.filter(o => o.p.group).map(o => o.p.group))];
 
-    // Todos los trabajos en una sola grilla, uno al lado del otro
-    const ordered = ungrouped.concat(...groupNames.map(g => items.filter(o => o.p.group === g)));
-    return subgroupHTML('', ordered);
+    let html = '';
+    if(ungrouped.length) html += subgroupHTML('', ungrouped);
+    groupNames.forEach(g => {
+      html += subgroupHTML(g, items.filter(o => o.p.group === g));
+    });
+    return html;
   }
 
   function render(){
@@ -480,9 +483,9 @@
     const archiveItems = all.filter(o => o.p.category === 'archive');
 
     work.innerHTML = renderWork(all);
-    film.innerHTML = filmItems.length ? `<div class="grid">${renderCards(filmItems)}</div>` : emptyMsg('Todavía no hay proyectos audiovisuales cargados.');
-    photo.innerHTML = photoItems.length ? `<div class="grid">${renderCards(photoItems)}</div>` : emptyMsg('Todavía no hay fotos cargadas.');
-    archive.innerHTML = archiveItems.length ? `<div class="grid">${renderCards(archiveItems)}</div>` : emptyMsg('Espacio abierto para lo que venga.');
+    film.innerHTML = filmItems.length ? renderCards(filmItems) : emptyMsg('Todavía no hay proyectos audiovisuales cargados.');
+    photo.innerHTML = photoItems.length ? renderCards(photoItems) : emptyMsg('Todavía no hay fotos cargadas.');
+    archive.innerHTML = archiveItems.length ? renderCards(archiveItems) : emptyMsg('Espacio abierto para lo que venga.');
 
     document.getElementById('count-film').textContent = String(filmItems.length).padStart(2,'0');
     document.getElementById('count-photo').textContent = String(photoItems.length).padStart(2,'0');
