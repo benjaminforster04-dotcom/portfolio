@@ -315,6 +315,23 @@
 
   const PROJECTS = [
     {
+      title: "Cariñito",
+      category: "film",
+      tag: "REEL · EDICIÓN · 2026",
+      image: "https://drive.google.com/thumbnail?id=1oYrEpyYfu6Ai2sq2_pxZAaorCKs4L2z9&sz=w1000",
+      video: "https://drive.google.com/file/d/1oYrEpyYfu6Ai2sq2_pxZAaorCKs4L2z9/view",
+      link: "",
+      synopsis: "Reel para Cariñito. Me encargué de la edición.",
+      blurb: "Reel para Cariñito. Edición.",
+      group: "filmmaking",
+      gallery: [],
+      meta: [
+        { label: "AÑO", value: "2026" },
+        { label: "ROL", value: "Edición" },
+        { label: "FORMATO", value: "Reel" }
+      ]
+    },
+    {
       title: "Sparring",
       category: "film",
       tag: "CORTO · MONTAJE · 2026",
@@ -661,6 +678,8 @@
       if(yt) return `https://www.youtube.com/embed/${yt[1]}?${autoplay ? 'autoplay=1&' : ''}rel=0`;
       const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
       if(vm) return `https://player.vimeo.com/video/${vm[1]}${autoplay ? '?autoplay=1' : ''}`;
+      const gd = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+      if(gd) return `https://drive.google.com/file/d/${gd[1]}/preview`;
     }catch(e){}
     return null;
   }
