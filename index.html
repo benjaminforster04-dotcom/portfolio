@@ -74,7 +74,7 @@
   .section-head h2{font-family:'Bebas Neue',sans-serif; font-size:clamp(2rem,4.4vw,3.4rem); letter-spacing:.01em;}
   .section-head .count{font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--dim); letter-spacing:.1em;}
 
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:2px; background:var(--line);}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
   .subgroup{margin-bottom:56px;}
   .subgroup:last-child{margin-bottom:0;}
   .subgroup-head{
@@ -463,12 +463,9 @@
     const ungrouped = items.filter(o => !o.p.group);
     const groupNames = [...new Set(items.filter(o => o.p.group).map(o => o.p.group))];
 
-    let html = '';
-    if(ungrouped.length) html += subgroupHTML('', ungrouped);
-    groupNames.forEach(g => {
-      html += subgroupHTML(g, items.filter(o => o.p.group === g));
-    });
-    return html;
+    // Todos los trabajos en una sola grilla, uno al lado del otro
+    const ordered = ungrouped.concat(...groupNames.map(g => items.filter(o => o.p.group === g)));
+    return subgroupHTML('', ordered);
   }
 
   function render(){
